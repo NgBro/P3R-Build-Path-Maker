@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P3R Fusion Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;1,600;1,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand">Fusion Planner <span>Persona 3 Reload</span></h1>
+    <button class="btn ghost" id="openSettings" aria-haspopup="dialog">Settings</button>
+  </header>
+
+  <main class="layout">
+    <section class="builder" aria-label="Build">
+      <div class="target">
+        <label for="personaInput" class="field-label">Persona</label>
+        <input id="personaInput" class="persona-input" list="personaList" placeholder="Type a persona name, e.g. Thor" autocomplete="off" spellcheck="false">
+        <datalist id="personaList"></datalist>
+        <div id="targetCard" class="target-card" hidden>
+          <p class="target-name" id="targetName"></p>
+          <p class="target-meta" id="targetMeta"></p>
+          <div class="resists" id="targetResists" aria-label="Resistances"></div>
+        </div>
+      </div>
+
+      <div class="slots-head">
+        <h2>Skills <span id="slotCount">0 / 8</span></h2>
+        <button class="btn link" id="clearSkills" type="button">Clear</button>
+      </div>
+      <ol class="slots" id="slots" aria-label="Skill slots"></ol>
+
+      <div class="natural" id="naturalWrap" hidden>
+        <p class="hint">Learns on its own — click to add</p>
+        <div class="chips" id="naturalChips"></div>
+      </div>
+
+      <div class="browser">
+        <div class="browser-controls">
+          <input id="skillSearch" class="text-input" type="search" placeholder="Search skills or effects" aria-label="Search skills">
+          <select id="elemFilter" class="text-input" aria-label="Filter by element"></select>
+        </div>
+        <ul class="skill-list" id="skillList"></ul>
+      </div>
+    </section>
+
+    <section class="planner" aria-label="Fusion plan" aria-live="polite">
+      <div id="planEmpty" class="plan-empty">
+        <p class="plan-empty-title">Pick a persona and its skills.</p>
+        <p>The plan appears here: every fusion in order, which skills to pass down at each step, and the skill cards to use.</p>
+      </div>
+      <div id="planBody" hidden>
+        <nav class="routes" id="routes" aria-label="Alternative routes"></nav>
+        <div id="planContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="settings" class="settings">
+    <form method="dialog" class="settings-inner">
+      <div class="settings-head">
+        <h2>Settings</h2>
+        <button class="btn ghost" value="close">Done</button>
+      </div>
+
+      <label class="setting">
+        <span>Your level</span>
+        <input type="number" id="setLevel" min="1" max="99" class="text-input narrow">
+        <small>Personas above this level can't be fused or levelled.</small>
+      </label>
+
+      <fieldset class="setting">
+        <legend>Skill cards</legend>
+        <label><input type="radio" name="cardMode" value="avoid"> Avoid — fuse whenever possible</label>
+        <label><input type="radio" name="cardMode" value="balanced"> Balanced</label>
+        <label><input type="radio" name="cardMode" value="prefer"> Prefer — fewer fusions</label>
+        <small>Cards you mark as owned in a plan are always used first.</small>
+      </fieldset>
+
+      <fieldset class="setting">
+        <legend>Search depth</legend>
+        <label><input type="radio" name="depth" value="2"> Fast — up to 2 fusion levels below the target</label>
+        <label><input type="radio" name="depth" value="3"> Thorough — up to 3 levels (can take a few seconds)</label>
+      </fieldset>
+
+      <fieldset class="setting">
+        <legend>Skills passed down per fusion</legend>
+        <label class="inline">Normal fusion <input type="number" id="setNormal" min="1" max="8" class="text-input narrow"></label>
+        <label class="inline">Special fusion <input type="number" id="setSpecial" min="1" max="8" class="text-input narrow"></label>
+        <small>Match what your fusion screen offers. Ingredients that know more skills open more slots.</small>
+      </fieldset>
+
+      <fieldset class="setting">
+        <legend>Unlocked personas</legend>
+        <small>Untick personas you can't fuse yet. DLC personas start off.</small>
+        <div id="unlockList" class="unlock-list"></div>
+      </fieldset>
+    </form>
+  </dialog>
+
+  <footer class="foot">
+    Data from <a href="https://github.com/aqiu384/megaten-fusion-tool" target="_blank" rel="noopener">megaten-fusion-tool</a> (public domain). Fusions use base levels; skill cards ignore inheritance limits.
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
