@@ -4,7 +4,7 @@ Pick a persona and choose your desired skills and follow the fusion path for ez 
 
 ## Use it
 
-Visit https://p3r-build-path-maker.vercel.app/
+Visit https://p3r-build-path-maker.vercel.app/  
 Alternatively download the files and open 'index.html'
 
 - **Persona**: type a name.
@@ -20,5 +20,5 @@ Alternatively download the files and open 'index.html'
 
 ## Credits
 
-Persona data from [megaten-fusion-tool](https://github.com/aqiu384/megaten-fusion-tool)
+Persona data from [megaten-fusion-tool](https://github.com/aqiu384/megaten-fusion-tool)  
 Claude Code da goat
